@@ -57,3 +57,6 @@ APK ini versi debug (untuk dicoba, belum untuk Play Store). Ekspor di APK membuk
 
 ## 1.0
 Font Chakra Petch (logo tetap Archivo), pemandu editor dan Proyek, gerakan cepat, tanda tangan APK tetap.
+
+## 1.1
+Durasi cepat, musik menu, 17 template berkategori, tab Alat (rata, salin gerakan, balik, cermin), menu Beranda baru.

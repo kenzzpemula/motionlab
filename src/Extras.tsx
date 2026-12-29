@@ -4,7 +4,8 @@ import { useStore } from './store';
 import { answer, addShape, commands } from './bot';
 import { applyMotion, colors, library, Motion } from './library';
 import { shapes } from './shapes';
-import { templates } from './templates';
+import { categories, templates } from './templates';
+import { BookOpen, FlaskConical, FolderOpen, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { labSteps, Tour } from './Tour';
 
 export const hints = [
@@ -23,7 +24,7 @@ export const hints = [
 export const Splash = () => <div className="splash" role="status" aria-label="Memuat MotionLab">
   <b>{Array.from('MotionLab').map((c, i) => <span key={i} style={{ animationDelay: `${i * 0.07}s` }}>{c}</span>)}</b>
   <div className="track">{[0, 1, 2, 3, 4].map(i => <i key={i} style={{ left: `${i * 25}%`, animationDelay: `${0.2 + i * 0.4}s` }} />)}<u /></div>
-  <p>Versi 1.0</p>
+  <p>Versi 1.1</p>
 </div>;
 function Head({ title, close }: { title: string; close: () => void }) { return <div className="head"><h2>{title}</h2><button onClick={close}>Tutup</button></div>; }
 
@@ -40,12 +41,15 @@ function Preview({ name }: { name: string }) {
   return <canvas ref={ref} width={p.w / 4} height={p.h / 4} />;
 }
 const how = [['Taruh objek', 'Teks, bentuk, partikel, atau benda 3D. Geser langsung di kanvas.'], ['Beri gerakan', 'Pilih gerakan jadi, rancang sendiri di Lab, atau atur keyframe satu per satu.'], ['Bawa pulang', 'Ekspor MP4, WebM, atau GIF. Semua diproses di perangkatmu.']];
-export function Home({ go }: { go: (v: string) => void }) {
+const menus = [['proyek', 'Proyek', 'Karya tersimpan', FolderOpen], ['lab', 'Lab gerak', 'Rancang gerakan', FlaskConical], ['misi', 'Misi', 'Belajar sambil main', Trophy], ['panduan', 'Panduan', 'Cari petunjuk', BookOpen]] as const;
+export function Home({ go, song, toggleSong }: { go: (v: string) => void; song: boolean; toggleSong: () => void }) {
+  const [cat, setCat] = useState(Object.keys(categories)[0]);
   const p = useStore(s => s.project);
   const open = (name: string) => { useStore.getState().checkpoint(); useStore.setState({ project: templates[name](), sel: null, t: 0, playing: true }); go(''); };
   return <div className="page home">
-    <header className="top"><span className="brand">Motion<i>Lab</i></span><small>Versi 1.0</small></header>
-    <nav className="mainmenu" aria-label="Menu utama">{['proyek', 'lab', 'misi', 'panduan'].map(v => <button key={v} onClick={() => go(v)}>{v[0].toUpperCase() + v.slice(1)}</button>)}</nav>
+    <header className="top"><span className="brand">Motion<i>Lab</i></span><small>Versi 1.1</small></header>
+    <div className="bento" role="navigation" aria-label="Menu utama">{menus.map(([v, a, b, Icon]) => <button key={v} className={v} onClick={() => go(v)}><Icon size={26} strokeWidth={1.5} /><b>{a}</b><span>{b}</span></button>)}
+      <button className="music" aria-pressed={song} onClick={toggleSong}>{song ? <Volume2 size={20} /> : <VolumeX size={20} />}<b>Musik menu {song ? 'nyala' : 'mati'}</b></button></div>
     <section className="hero">
       <h1>Make ideas <em>move.</em></h1>
       <p>Studio animasi kecil di browser HP-mu. Buat judul video, promo, atau logo bergerak tanpa pasang aplikasi edit.</p>
@@ -53,7 +57,9 @@ export function Home({ go }: { go: (v: string) => void }) {
       <Preview name="Logo reveal" />
     </section>
     <section><h2>Cara kerjanya</h2><ol className="how">{how.map(([a, b]) => <li key={a}><b>{a}</b><p>{b}</p></li>)}</ol></section>
-    <section><h2>Mulai dari contoh</h2><div className="gallery">{Object.keys(templates).map(n => <button key={n} onClick={() => open(n)}><Preview name={n} /><span>{n}</span></button>)}</div></section>
+    <section><h2>{Object.keys(templates).length} template</h2>
+      <div className="cats">{Object.keys(categories).map(c => <button key={c} className={c === cat ? 'on' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
+      <div className="gallery">{categories[cat].map(n => <button key={n} onClick={() => open(n)}><Preview name={n} /><span>{n}</span></button>)}</div></section>
     <section className="lab-pitch"><h2>Gerakanmu sendiri</h2><p>Di Lab kamu mengatur arah, skala, putaran, dan durasi sambil melihat hasilnya langsung.</p><button onClick={() => go('lab')}>Buka Lab</button></section>
   </div>;
 }

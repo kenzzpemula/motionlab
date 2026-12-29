@@ -4,6 +4,7 @@ import { setProp, toggleKey, useStore } from './store';
 import { Num } from './Num';
 import { presets } from './presets';
 import * as sound from './audio';
+import { Tools } from './Tools';
 
 const S = useStore.getState;
 const edit = (fn: (o: Obj) => void) => { const id = S().sel; S().change(p => { const o = p.objects.find(x => x.id === id); if (o) fn(o); }); };
@@ -65,7 +66,7 @@ export function Panel({ open }: { open: boolean }) {
     S().act(d => { const a = d.objects.find(x => x.id === o.id)!, b = structuredClone(a); a.end = t; b.start = t; b.end = end; b.id += 's' + Date.now(); b.name += ' (2)'; d.objects.splice(d.objects.indexOf(a) + 1, 0, b); });
   };
   return <aside className={cls}>
-    <div className="tabs" role="tablist">{['Ubah', 'Warna', 'Efek', 'Kurva'].map(n => <button role="tab" aria-selected={tab === n} key={n} className={tab === n ? 'on' : ''} onClick={() => setTab(n)}>{n}</button>)}</div>
+    <div className="tabs" role="tablist">{['Ubah', 'Warna', 'Efek', 'Kurva', 'Alat'].map(n => <button role="tab" aria-selected={tab === n} key={n} className={tab === n ? 'on' : ''} onClick={() => setTab(n)}>{n}</button>)}</div>
     {tab === 'Ubah' && <>
       {PROPS.filter(k => SOLIDS.includes(o.kind) || (k !== 'rx' && k !== 'ry')).map(k => <div className="prop" key={k}>
         {num(k, valueAt(o, k, t), v => edit(x => setProp(x, k, v, t)), k === 'scale' || k === 'opacity' ? 0.1 : 1)}
@@ -94,6 +95,7 @@ export function Panel({ open }: { open: boolean }) {
       <div className="actions">{Object.entries(presets).map(([n, apply]) => <button key={n} onClick={() => once(x => apply(x, t))}>{n}</button>)}</div>
     </>}
     {tab === 'Kurva' && <Graph o={o} t={t} />}
+    {tab === 'Alat' && <Tools />}
     <h2>Layer</h2><div className="actions">
       <button onClick={split}>Potong di playhead</button>
       <button onClick={() => S().act(d => { const c = structuredClone(o); c.id += 'c' + Date.now(); c.name += ' salinan'; c.base.x += 40; c.keys.x?.forEach(k => { k.v += 40; }); d.objects.push(c); })}>Duplikat</button>

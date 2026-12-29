@@ -203,3 +203,18 @@ nav button,.addimg{margin:0 0 8px;color:#c4cbc4;border-radius:12px}
 .quick button{flex:none;min-height:34px;font-size:13px;padding:4px 10px}
 .buttons button small{font-size:11px}
 .buttons .kf{white-space:nowrap}
+
+.duration{display:flex;gap:4px;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
+.duration button{min-width:32px;min-height:30px;padding:2px 6px;font-size:12px}
+.duration b{color:var(--text);min-width:46px;text-align:center}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0}
+.bento button{display:grid;justify-items:start;gap:2px;text-align:left;padding:14px;border-radius:18px}
+.bento b{font-size:16px}
+.bento span{font-size:12px;opacity:.8}
+.bento .proyek{background:linear-gradient(#2b6cb0,#1c4a7c)}
+.bento .lab{grid-row:span 2;align-content:space-between;background:linear-gradient(160deg,#7b2ff7,#3d1580)}
+.bento .misi{background:linear-gradient(#b7791f,#7a4e0e)}
+.bento .panduan{background:linear-gradient(#b83280,#771f52)}
+.bento .music{grid-column:span 2;display:flex;justify-content:center;gap:8px}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.cats button{flex:none;border-radius:20px}

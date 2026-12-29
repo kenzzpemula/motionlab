@@ -19,6 +19,7 @@ export function Transport({ sheet, toggle }: { sheet: boolean; toggle: () => voi
     MAIN.forEach(k => { if (here === !!x.keys[k]?.some(f => Math.abs(f.t - t) < 1e-3)) toggleKey(x, k, t); });
   });
   const volume = p.audio?.volume ?? 1;
+  const length = (v: number) => { const d = Math.min(60, Math.max(1, v)); S().act(q => { q.duration = d; }); useStore.setState({ t: Math.min(S().t, d), playing: false }); };
   return <div className="transport">
     {o && !playing && <div className="quick" aria-label="Gerakan cepat">
       {([['Muncul', 'muncul'], ['Dari kiri', 'dari kiri'], ['Dari bawah', 'dari bawah'], ['Membesar', 'membesar'], ['Berputar', 'berputar'], ['Denyut', 'denyut']] as const).map(([label, id]) =>
@@ -33,6 +34,9 @@ export function Transport({ sheet, toggle }: { sheet: boolean; toggle: () => voi
       <button aria-label="Keyframe berikutnya" disabled={!keys.some(k => k > t + 1e-3)} onClick={() => jump(keys.find(k => k > t + 1e-3))}><ChevronRight size={18} /></button>
       <button className={`sheet-toggle ${sheet ? 'on' : ''}`} aria-label="Properti" onClick={toggle}><SlidersHorizontal size={17} /></button>
     </div>
+    <div className="duration"><span>Durasi</span><button aria-label="Kurangi durasi" onClick={() => length(p.duration - 1)}>−</button>
+      <b>{p.duration} dtk</b><button aria-label="Tambah durasi" onClick={() => length(p.duration + 1)}>+</button>
+      {[5, 10, 15, 30].map(v => <button key={v} className={p.duration === v ? 'on' : ''} onClick={() => length(v)}>{v}</button>)}</div>
     <label className="volume"><Volume2 size={16} /><input type="range" aria-label="Volume backsound" min="0" max="1" step="0.05" value={volume}
       onPointerDown={S().checkpoint} onChange={e => { const v = +e.target.value; sound.setVolume(v); S().change(d => { d.audio = { ...sound.defaults, ...d.audio, volume: v }; }); }} />
       <span>{Math.round(volume * 100)}%</span></label>

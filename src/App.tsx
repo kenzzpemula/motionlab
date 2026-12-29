@@ -10,6 +10,7 @@ import { presets } from './presets';
 import { exportGIF, exportMP4 } from './encode';
 import { Timeline } from './Timeline';
 import { Panel } from './Panel';
+import { startMenu, stopMenu } from './menuMusic';
 import { Coach, Transport } from './Transport';
 import { Intro } from './Intro';
 import { Projects, Quests } from './Pages';
@@ -166,6 +167,10 @@ function App() {
   const [page, setPage] = useState('home');
   const [chat, setChat] = useState(false);
   const go = (v: string) => { if (v === 'tutorial') { setPage(''); setGuide(true); } else setPage(v); };
+  const [menuSong, setMenuSong] = useState(() => !seen('ml-menu-mute'));
+  const onMenu = !splash && (intro || page === 'home');
+  useEffect(() => { if (menuSong && onMenu) void startMenu(); else stopMenu(); }, [menuSong, onMenu]);
+  const toggleSong = () => { const on = !menuSong; setMenuSong(on); try { on ? localStorage.removeItem('ml-menu-mute') : localStorage.setItem('ml-menu-mute', '1'); } catch { /* mode privat */ } };
   useEffect(() => { const id = setTimeout(() => setSplash(false), 2200); return () => clearTimeout(id); }, []);
   const closeGuide = () => setGuide(false);
   const [status, setStatus] = useState('Memuat…');
@@ -237,7 +242,7 @@ function App() {
       <Transport sheet={sheet} toggle={() => setSheet(!sheet)} />
       <Timeline />
       {chat && <Bot go={v => { setChat(false); go(v); }} close={() => setChat(false)} />}
-      {page === 'home' && !splash && !guide && <Home go={go} />}
+      {page === 'home' && !splash && !guide && <Home go={go} song={menuSong} toggleSong={toggleSong} />}
       {page === 'proyek' && <Projects close={() => setPage('')} />}
       {page === 'misi' && <Quests close={() => setPage('')} work={work} />}
       {quest && !page && <div className="mission"><div><b>{quest[1]}</b><span>{quest[3](p) ? 'Misi berhasil.' : mission === 'ramai' ? `${p.objects.length} dari 4 objek` : quest[2]}</span></div>

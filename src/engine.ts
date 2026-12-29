@@ -7,7 +7,7 @@ export type Easing = 'linear' | 'in' | 'out' | 'inout' | 'back' | 'bezier';
 export type Kind = 'rect' | 'ellipse' | 'triangle' | 'star' | 'heart' | 'hexagon' | 'shape' | 'image' | 'text' | 'particles' | Solid;
 export interface Key { t: number; v: number; e: Easing; b?: number[] }
 export interface Obj {
-  start?: number; end?: number; blend?: GlobalCompositeOperation; fill2?: string; stroke?: string; strokeW?: number; shadow?: number; src?: string; shape?: string; glow?: number; blur?: number; hidden?: boolean; locked?: boolean; react?: number; anim?: TextAnim; animDur?: number; rough?: number; metal?: number; count?: number; speed?: number; gravity?: number; life?: number; spread?: number; dot?: number;
+  start?: number; end?: number; blend?: GlobalCompositeOperation; fill2?: string; stroke?: string; strokeW?: number; shadow?: number; src?: string; shape?: string; flip?: boolean; glow?: number; blur?: number; hidden?: boolean; locked?: boolean; react?: number; anim?: TextAnim; animDur?: number; rough?: number; metal?: number; count?: number; speed?: number; gravity?: number; life?: number; spread?: number; dot?: number;
   id: string; kind: Kind; name: string; w: number; h: number; fill: string; radius: number;
   text: string; fontSize: number; base: Record<Prop, number>; keys: Partial<Record<Prop, Key[]>>;
 }
@@ -103,7 +103,7 @@ export function render(c: CanvasRenderingContext2D, p: Project, t: number, selec
     c.save();
     c.translate(valueAt(o, 'x', t), valueAt(o, 'y', t));
     c.rotate(valueAt(o, 'rotation', t) * Math.PI / 180);
-    const s = valueAt(o, 'scale', t) * (1 + (o.react ?? 0) * level(t)); c.scale(s, s);
+    const s = valueAt(o, 'scale', t) * (1 + (o.react ?? 0) * level(t)); c.scale(o.flip ? -s : s, s);
     c.globalAlpha = Math.min(1, Math.max(0, valueAt(o, 'opacity', t)));
     c.globalCompositeOperation = o.blend ?? 'source-over';
     c.fillStyle = o.fill;

@@ -13,8 +13,8 @@ jobs:
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
-      - name: Versi 1.0
-        run: sed -i 's/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.0"/' android/app/build.gradle
+      - name: Versi 1.1
+        run: sed -i 's/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.1"/' android/app/build.gradle
       - name: Kunci tanda tangan tetap
         run: mkdir -p ~/.android && cp signing/debug.keystore ~/.android/debug.keystore
       - run: chmod +x gradlew && ./gradlew assembleDebug
