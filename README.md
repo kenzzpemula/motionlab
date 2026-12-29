@@ -1,4 +1,4 @@
-# MotionLab 1.0 Alpha
+# MotionLab 1.0
 Butuh Node 18+.
 
     npm install
@@ -46,7 +46,7 @@ Intro motion grafis, tombol Keyframe, impor PNG transparan, 3 backsound bawaan y
 ## v7
 Backsound dikencangkan, slider volume, lintasan gerak, petunjuk keyframe, kontrol putar baru.
 
-## 5.0 Beta
+## Pembaruan
 Ukuran lewat pegangan sudut tercatat sebagai keyframe, menu Proyek dan Misi, pemutaran lebih mulus.
 
 ## Membuat APK (lewat GitHub, tanpa Android Studio)
@@ -54,3 +54,6 @@ Ukuran lewat pegangan sudut tercatat sebagai keyframe, menu Proyek dan Misi, pem
 2. Buka tab Actions, tunggu "Build APK" selesai.
 3. Unduh artifact MotionLab-APK, ekstrak, pasang app-debug.apk.
 APK ini versi debug (untuk dicoba, belum untuk Play Store). Ekspor di APK membuka menu Bagikan.
+
+## 1.0
+Font Chakra Petch (logo tetap Archivo), pemandu editor dan Proyek, gerakan cepat, tanda tangan APK tetap.

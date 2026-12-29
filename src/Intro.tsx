@@ -21,14 +21,14 @@ export function Intro({ done }: { done: () => void }) {
         c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, -0.27, 0.27); c.closePath(); c.fill(); c.restore();
       }
       c.fillStyle = '#090B0A'; c.beginPath(); c.arc(0, 0, R * 0.2 * out(t / 1.2), 0, 7); c.fill(); c.restore();
-      c.textAlign = 'center'; c.font = `900 ${Math.min(64, W * 0.13)}px system-ui, sans-serif`;
+      c.textAlign = 'center'; c.font = `900 ${Math.min(64, W * 0.13)}px 'Archivo Variable', sans-serif`;
       Array.from('MotionLab').forEach((ch, i, all) => {
         const k = out((t - 1.1 - i * 0.06) / 0.5), full = c.measureText(all.join('')).width;
         const x = W / 2 - full / 2 + c.measureText(all.slice(0, i).join('')).width + c.measureText(ch).width / 2;
         c.globalAlpha = k; c.fillStyle = i > 5 ? '#B7FF38' : '#F2F5F0';
         c.fillText(ch, x, cy + R + 70 + (1 - k) * 40);
       });
-      c.globalAlpha = clamp((t - 2) / 0.4); c.font = "500 15px system-ui, sans-serif"; c.fillStyle = '#89918A';
+      c.globalAlpha = clamp((t - 2) / 0.4); c.font = "600 15px 'Chakra Petch', sans-serif"; c.fillStyle = '#89918A';
       c.fillText('Motion grafis di genggamanmu', W / 2, cy + R + 104);
       if (t < 3.6) id = requestAnimationFrame(step); else done();
     };

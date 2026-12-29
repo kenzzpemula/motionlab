@@ -14,11 +14,15 @@ import { Coach, Transport } from './Transport';
 import { Intro } from './Intro';
 import { Projects, Quests } from './Pages';
 import { check, quests } from './quests';
-import { missionSteps, Tour } from './Tour';
+import { editorSteps, markSeen, missionSteps, seen, Tour } from './Tour';
 import { Track, tracks } from './tracks';
 import { onImage } from './engine';
 import { ImagePlus } from 'lucide-react';
 import './style.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/chakra-petch/400.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
 import { Box, Circle, Cone, Cylinder, Globe, Heart, Hexagon, Music, Redo2, Sparkles, Square, Star, Torus, Triangle, Type, Undo2 } from 'lucide-react';
 
 const tools = [['text', 'Teks', Type], ['rect', 'Kotak', Square], ['ellipse', 'Elips', Circle], ['triangle', 'Segitiga', Triangle], ['star', 'Bintang', Star], ['heart', 'Hati', Heart], ['hexagon', 'Segi enam', Hexagon], ['particles', 'Partikel', Sparkles], ['cube', 'Kubus', Box], ['sphere', 'Bola', Globe], ['torus', 'Torus', Torus], ['cylinder', 'Silinder', Cylinder], ['cone', 'Kerucut', Cone]] as const;
@@ -140,6 +144,8 @@ function App() {
   const [toast, setToast] = useState('');
   useEffect(() => { if (!toast) return; const id = setTimeout(() => setToast(''), 2800); return () => clearTimeout(id); }, [toast]);
   const [mission, setMission] = useState('');
+  const [tour, setTour] = useState(() => !seen('ml-editor-tour'));
+  const endTour = () => { setTour(false); markSeen('ml-editor-tour'); };
   const [help, setHelp] = useState(false);
   const work = (id: string) => { setMission(id); setHelp(true); setPage(''); setSheet(false); };
   const quest = quests.find(q => q[0] === mission);
@@ -218,6 +224,7 @@ function App() {
           <button onClick={() => setPage('lab')}>Lab</button>
           <button onClick={() => setPage('misi')}>Misi</button>
           <button onClick={() => setPage('panduan')}>Panduan</button>
+          <button onClick={() => { setPage(''); setSheet(false); setTour(true); }}>Pandu</button>
           <button onClick={() => setChat(!chat)}>Asisten</button>
           
         </div>
@@ -237,6 +244,7 @@ function App() {
         {quest[3](p) ? <button className="primary" onClick={() => { setMission(''); setPage('misi'); }}>Misi lain</button> : <button onClick={() => setHelp(true)}>Bantu</button>}
         <button onClick={() => { setMission(''); setHelp(false); }}>Tutup</button></div>}
       {quest && help && !page && !quest[3](p) && <Tour key={mission} steps={missionSteps[mission]} close={() => setHelp(false)} />}
+      {tour && !splash && !intro && !page && !guide && !chat && !mission && <Tour steps={editorSteps} close={endTour} />}
       {toast && <div className="toast" role="status">{toast}</div>}
       {page === 'lab' && <Lab close={() => setPage('')} />}
       {page === 'panduan' && <Guide close={() => setPage('')} />}

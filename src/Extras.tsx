@@ -23,7 +23,7 @@ export const hints = [
 export const Splash = () => <div className="splash" role="status" aria-label="Memuat MotionLab">
   <b>{Array.from('MotionLab').map((c, i) => <span key={i} style={{ animationDelay: `${i * 0.07}s` }}>{c}</span>)}</b>
   <div className="track">{[0, 1, 2, 3, 4].map(i => <i key={i} style={{ left: `${i * 25}%`, animationDelay: `${0.2 + i * 0.4}s` }} />)}<u /></div>
-  <p>5.0 Beta</p>
+  <p>Versi 1.0</p>
 </div>;
 function Head({ title, close }: { title: string; close: () => void }) { return <div className="head"><h2>{title}</h2><button onClick={close}>Tutup</button></div>; }
 
@@ -44,7 +44,7 @@ export function Home({ go }: { go: (v: string) => void }) {
   const p = useStore(s => s.project);
   const open = (name: string) => { useStore.getState().checkpoint(); useStore.setState({ project: templates[name](), sel: null, t: 0, playing: true }); go(''); };
   return <div className="page home">
-    <header className="top"><span className="brand">Motion<i>Lab</i></span><small>5.0 Beta</small></header>
+    <header className="top"><span className="brand">Motion<i>Lab</i></span><small>Versi 1.0</small></header>
     <nav className="mainmenu" aria-label="Menu utama">{['proyek', 'lab', 'misi', 'panduan'].map(v => <button key={v} onClick={() => go(v)}>{v[0].toUpperCase() + v.slice(1)}</button>)}</nav>
     <section className="hero">
       <h1>Make ideas <em>move.</em></h1>

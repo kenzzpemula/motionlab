@@ -31,6 +31,25 @@ export const labSteps: Step[] = [
   ['.motions', 'Gerakan jadi', 'Malas mengatur? Ketuk salah satu, lalu Pasang.'],
 ];
 
+export const editorSteps: Step[] = [
+  ['nav', 'Tambah isi', 'Ketuk di sini untuk menambah teks, bentuk, gambar PNG, atau benda 3D. Geser ke samping untuk lainnya.'],
+  ['main canvas', 'Kanvas', 'Ini hasil videomu. Seret objek untuk memindah, tarik sudutnya untuk mengubah ukuran.'],
+  ['.lane.ruler', 'Waktu', 'Ketuk angka detik untuk berpindah waktu.'],
+  ['.kf', 'Keyframe', 'Tandai posisi sekarang. Pindah waktu, geser objek, dan gerakannya jadi.'],
+  ['.play', 'Putar', 'Lihat hasil animasimu.'],
+  ['.sheet-toggle', 'Properti', 'Warna, efek, kurva, dan pengaturan layer ada di sini.'],
+  ['.song', 'Backsound', 'Pilih musik bawaan. Volumenya diatur di bawah tombol Putar.'],
+  ['[data-k="proyek"]', 'Proyek', 'Simpan dan buka lagi karyamu.'],
+  ['.export', 'Ekspor', 'Kalau sudah pas, pilih format lalu Ekspor.'],
+];
+export const projectSteps: Step[] = [
+  ['.save-project', 'Simpan', 'Ketuk untuk menyimpan proyek yang sedang dibuka.'],
+  ['.new-project', 'Proyek baru', 'Mulai dari kanvas kosong. Simpan dulu yang lama.'],
+  ['.project-list', 'Daftar proyek', 'Proyek tersimpan muncul di sini. Bisa dibuka, disalin, atau dihapus.'],
+];
+export const seen = (key: string) => { try { return !!localStorage.getItem(key); } catch { return false; } };
+export const markSeen = (key: string) => { try { localStorage.setItem(key, '1'); } catch { /* mode privat */ } };
+
 const add = (k: string, title: string, text: string): Step => [`nav [data-k="${k}"]`, title, text];
 const pick: Step = add('rect', 'Siapkan objek', 'Kalau kanvas masih kosong, ketuk Kotak. Kalau sudah ada, ketuk objeknya.');
 const start: Step[] = [pick, ['.lane.ruler', 'Detik awal', 'Ketuk angka 0 di timeline.'], ['.kf', 'Keyframe pertama', 'Ketuk Keyframe (kalau tulisannya Hapus key, sudah ada).'], ['.lane.ruler', 'Detik tujuan', 'Ketuk angka 2 di timeline.']];

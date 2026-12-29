@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Diamond, Pause, Play, SkipBack, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { PROPS } from './engine';
 import { toggleKey, useStore } from './store';
+import { applyMotion, library } from './library';
 import * as sound from './audio';
 
 const S = useStore.getState;
@@ -19,6 +20,11 @@ export function Transport({ sheet, toggle }: { sheet: boolean; toggle: () => voi
   });
   const volume = p.audio?.volume ?? 1;
   return <div className="transport">
+    {o && !playing && <div className="quick" aria-label="Gerakan cepat">
+      {([['Muncul', 'muncul'], ['Dari kiri', 'dari kiri'], ['Dari bawah', 'dari bawah'], ['Membesar', 'membesar'], ['Berputar', 'berputar'], ['Denyut', 'denyut']] as const).map(([label, id]) =>
+        <button key={id} onClick={() => { S().act(d => applyMotion(d.objects.find(q => q.id === sel)!, library[id], t)); useStore.setState({ playing: true }); }}>{label}</button>)}
+      <button onClick={() => { S().act(d => { d.objects = d.objects.filter(q => q.id !== sel); }); useStore.setState({ sel: null }); }}>Hapus</button>
+    </div>}
     <div className="buttons">
       <button aria-label="Ke awal" onClick={() => useStore.setState({ t: 0, playing: false })}><SkipBack size={17} /></button>
       <button className="primary play" aria-label={playing ? 'Jeda' : 'Putar'} onClick={() => useStore.setState({ playing: !playing })}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>
